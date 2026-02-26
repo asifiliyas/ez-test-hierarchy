@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Dynamic Hierarchy Explorer (Tree View)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A polished, high-performance Tree View component built with **React**, **TypeScript**, and **Framer Motion**. Designed for recursive data structures with support for deep nesting, smooth animations, and advanced drag-and-drop functionality.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
+**Check it out here: [https://ez-test-explorer.vercel.app](https://ez-test-explorer.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Key Features
 
-## React Compiler
+-   **Recursive Tree Structure**: Support for infinite nesting of nodes.
+-   **Advanced Drag & Drop**:
+    -   Reorder nodes within the same hierarchy.
+    -   Move nodes across different parent nodes.
+    -   **Hierarchy Integrity**: Prevents invalid moves (e.g., dropping a parent into its own child).
+-   **Smooth Animations**:
+    -   Framer Motion powered entry/exit animations.
+    -   Snappy "ChatGPT-like" text entrance effect.
+    -   Smooth displacement of siblings during drag operations.
+-   **Inline Editing**: Double-click any node to rename it instantly.
+-   **Dynamic CRUD Operations**: Add and delete subtrees with instant UI updates.
+-   **Lazy Loading Ready**: Integrated with a mock API structure for easy connection to real backends.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+-   **Frontend**: React 19 (TypeScript)
+-   **Animations**: Framer Motion
+-   **Drag & Drop**: @hello-pangea/dnd
+-   **Icons**: Lucide React
+-   **Building**: Vite
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 How to Run Locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1.  **Clone the Repo**:
+    ```bash
+    git clone [your-repo-link]
+    cd EZ_Test
+    ```
+2.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
+3.  **Run Dev Server**:
+    ```bash
+    npm run dev
+    ```
+4.  **Build for Production**:
+    ```bash
+    npm run build
+    ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📐 Design Decisions
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+-   **Visual Continuity**: Connecting lines bridge the gap between sibling nodes using precise CSS calculations, ensuring a "circuit-board" aesthetic.
+-   **Optical Centering**: Toggle buttons use grid centering and manual offsets to ensure perfectly balanced icons.
+-   **Performance**: Optimized rendering with specialized utilities for immutable tree updates.
